@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!--
+  GUIA DE EDICAO RAPIDA
+  Pesquise por: https://oukingok1-design.github.io/550prompt/ -> substitua pelo link do site dos 550 Prompts
+  Para adicionar um NOVO link/produto no futuro, copie um bloco ".link-card" inteiro
+  e cole abaixo do ultimo, alterando texto e o href.
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEWTOMORROW - Links</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:  #080808;
+  --card:   #111111;
+  --border: #1e1e1e;
+  --green:  #00FF88;
+  --white:  #f5f5f5;
+  --muted:  #888888;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#bg-canvas {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 24px 40px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* AVATAR */
+.avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0e1a13, #111111);
+  border: 1px solid rgba(0,255,136,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 20px;
+  box-shadow: 0 0 40px rgba(0,255,136,0.15);
+}
+
+.handle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+
+.handle-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--green);
+  text-transform: uppercase;
+  margin-bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.handle-sub-line {
+  width: 24px;
+  height: 1px;
+  background: var(--green);
+  opacity: 0.5;
+}
+
+/* LINKS */
+.links {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.link-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  text-decoration: none;
+  color: var(--white);
+  transition: border-color 0.2s, transform 0.15s, background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.link-card:hover {
+  border-color: rgba(0,255,136,0.4);
+  background: #161616;
+  transform: translateY(-2px);
+}
+
+.link-card.featured {
+  border-color: var(--green);
+  background: linear-gradient(135deg, #0e1a13 0%, #111111 100%);
+  box-shadow: 0 0 30px rgba(0,255,136,0.1);
+}
+
+.link-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(0,255,136,0.1);
+  border: 1px solid rgba(0,255,136,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.2rem;
+}
+
+.link-text { flex: 1; min-width: 0; }
+.link-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; }
+.link-desc { font-size: 0.75rem; color: var(--muted); }
+
+.link-arrow {
+  flex-shrink: 0;
+  color: var(--green);
+  opacity: 0.7;
+}
+
+.link-badge {
+  position: absolute;
+  top: -1px; right: 16px;
+  background: var(--green);
+  color: #000;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 0 0 8px 8px;
+}
+
+/* PLACEHOLDER PARA PROXIMOS LINKS */
+.link-placeholder {
+  width: 100%;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: #444444;
+  letter-spacing: 0.05em;
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 48px;
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: #444444;
+  letter-spacing: 0.05em;
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div class="page">
+
+  <div class="avatar">NT</div>
+  <div class="handle">@NEWTOMORROW</div>
+  <div class="handle-sub">
+    <span class="handle-sub-line"></span>
+    Conteudo e Produtos Digitais
+    <span class="handle-sub-line"></span>
+  </div>
+
+  <div class="links">
+
+    <!-- LINK PRINCIPAL: EDITAR href com https://oukingok1-design.github.io/550prompt/ -->
+    <a href="https://oukingok1-design.github.io/550prompt/" target="_blank" rel="noopener" class="link-card featured">
+      <span class="link-badge">NOVO</span>
+      <div class="link-icon">&#9889;</div>
+      <div class="link-text">
+        <div class="link-title">550 Prompts de IA</div>
+        <div class="link-desc">Crie conteudo e ganhe dinheiro online em 2026</div>
+      </div>
+      <div class="link-arrow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </a>
+
+    <!-- ESPACO PARA PROXIMOS PRODUTOS -->
+    <div class="link-placeholder">+ Em breve, novos produtos aqui</div>
+
+  </div>
+
+  <div class="footer">NEWTOMORROW &copy; 2026</div>
+
+</div>
+
+<script>
+(function(){
+  var canvas = document.getElementById('bg-canvas');
+  var ctx = canvas.getContext('2d');
+  var W, H, particles = [];
+
+  function resize(){
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  var CHARS = ['0','1','{','}','<','>','/','#','$','@'];
+  var GREEN = '#00FF88';
+
+  function init(){
+    particles = [];
+    var count = Math.min(50, Math.floor(W * H / 16000));
+    for(var i=0; i<count; i++){
+      particles.push({
+        x: Math.random()*W,
+        y: Math.random()*H,
+        char: CHARS[Math.floor(Math.random()*CHARS.length)],
+        size: 9 + Math.random()*7,
+        speed: 0.15 + Math.random()*0.3,
+        alpha: 0.07 + Math.random()*0.15,
+        drift: (Math.random()-0.5)*0.3
+      });
+    }
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0; i<particles.length; i++){
+      var p = particles[i];
+      ctx.font = p.size + "px 'Space Mono', monospace";
+      ctx.fillStyle = GREEN;
+      ctx.globalAlpha = p.alpha;
+      ctx.fillText(p.char, p.x, p.y);
+      p.y -= p.speed;
+      p.x += p.drift;
+      if(p.y < -20){ p.y = H+20; p.x = Math.random()*W; p.char = CHARS[Math.floor(Math.random()*CHARS.length)]; }
+      if(p.x < -20 || p.x > W+20){ p.x = Math.random()*W; }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  init();
+  draw();
+  window.addEventListener('resize', function(){ resize(); init(); });
+})();
+</script>
+</body>
+</html>
